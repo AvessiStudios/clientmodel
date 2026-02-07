@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /*
+    Core palette — deep, near-black cinematic
+    Background: #050507 → #020204
+    Surface:    #101017
+    Accent:     #9B8CFF
+  */
+  --background: #020204;
+  --background-soft: #050507;
+  --surface: #101017;
+  --surface-elevated: #161620;
+
+  --foreground: #f2f2f2;
+  --foreground-muted: #9a9a9a;
+  --accent: #9b8cff;
+  --accent-soft: rgba(155, 140, 255, 0.16);
+  --outline-subtle: rgba(255, 255, 255, 0.06);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--foreground-muted);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-accent: var(--accent);
+
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  /* Pure deep black background (no global spotlight) */
+  background: #000000;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", "Inter", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(155, 140, 255, 0.35);
+  color: #fdfcff;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: -40px;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: soft-light;
+  background-image: url("/grain.png");
+}
+
+.glass-panel {
+  border-radius: 1.5rem;
+  background: radial-gradient(circle at top left, rgba(155, 140, 255, 0.24), transparent 55%)
+      border-box,
+    linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.18),
+        rgba(255, 255, 255, 0.04),
+        rgba(0, 0, 0, 0.7)
+      )
+      padding-box;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.border-subtle {
+  border-color: var(--outline-subtle);
+}
+
+.headline-gradient {
+  background: linear-gradient(145deg, #f7f4ff, #f2f2f2, #9b8cff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.page-section {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.page-section-wide {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.hero-shell {
+  position: relative;
+  /* Base black background */
+  background-color: #000000;
+  /* Fade image into page background on bottom + right edges */
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 72%, #000000 100%),
+    linear-gradient(to right, rgba(0, 0, 0, 0) 65%, #000000 100%),
+    url("/images/Testnobg2.png");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+}
+
+.text-muted {
+  color: var(--foreground-muted);
+}
+
+/* Premium form inputs — dark editorial */
+.input-premium {
+  @apply w-full rounded-xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm text-foreground outline-none transition placeholder:text-white/35 focus:border-accent/60 focus:ring-2 focus:ring-accent/20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
